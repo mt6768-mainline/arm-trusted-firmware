@@ -30,6 +30,7 @@ static struct pwr_ctrl vcorefs_ctrl = {
 
 	/* SPM_AP_STANDBY_CON */
 	.wfi_op = 0,
+	.wfi_type = 0x1,
 	.mcusys_idle_mask = 0,
 	.mm_mask_b = 0,
 	.md_ddr_en_0_dbc_en = 0,
@@ -42,6 +43,7 @@ static struct pwr_ctrl vcorefs_ctrl = {
 	.conn_ddr_en_dbc_en = 0,
 	.conn_mask_b = 0,
 	.conn_apsrc_sel = 0,
+	.conn_srcclkena_sel_mask = 0x1,
 
 	/* SPM_SRC_REQ */
 	.spm_apsrc_req = 0,
@@ -103,7 +105,7 @@ static struct spm_lp_scen __spm_vcorefs = {
 	.pwrctrl	= &vcorefs_ctrl,
 };
 
-static uint32_t __spmfw_idx = SPMFW_LP4_2CH_3200;
+static uint32_t __spmfw_idx = SPMFW_LP4X_2CH_3600;
 static int is_freq_hopping;
 static int dvfs_enable_done;
 
@@ -155,13 +157,43 @@ static void spm_dvfsfw_init(uint64_t boot_up_opp, uint64_t dram_issue)
 
 static void spm_go_to_vcorefs(uint64_t spm_flags)
 {
+	const struct pcm_desc *pcmdesc;
 	struct pwr_ctrl *pwrctrl = __spm_vcorefs.pwrctrl;
 
-	pwrctrl->pcm_flags = spm_flags;
-	spm_set_power_control(pwrctrl);
-	spm_set_wakeup_event(pwrctrl);
-	spm_set_pcm_flags(pwrctrl);
-	spm_send_cpu_wakeup_event();
+	pcmdesc = spm_get_pcm_desc(__spmfw_idx);
+	if (pcmdesc == NULL) {
+		ERROR("SPM: firmware is not ready!\n");
+		return;
+	}
+
+	spm_lock_get();
+
+	if (mmio_read_32(PCM_REG15_DATA) != 0U) {
+		pwrctrl->pcm_flags = (uint32_t)spm_flags;
+		spm_set_power_control(pwrctrl);
+		spm_set_pcm_flags(pwrctrl);
+		spm_send_cpu_wakeup_event();
+	} else {
+		pwrctrl->pcm_flags = (uint32_t)spm_flags;
+
+		spm_reset_and_init_pcm(pcmdesc);
+		spm_kick_im_to_fetch(pcmdesc);
+		spm_init_pcm_register();
+		spm_init_event_vector(pcmdesc);
+		spm_set_power_control(pwrctrl);
+		spm_set_wakeup_event(pwrctrl);
+		spm_kick_pcm_to_run(pwrctrl);
+	}
+
+	spm_lock_release();
+}
+
+void spm_vcorefs_init(void)
+{
+	spm_dvfsfw_init(0, 0);
+	spm_go_to_vcorefs(SPM_FLAG_RUN_COMMON_SCENARIO |
+			  SPM_FLAG_DIS_VCORE_DVS |
+			  SPM_FLAG_DIS_VCORE_DFS);
 }
 
 static void spm_vcorefs_freq_hopping(uint64_t gps_on)
@@ -410,6 +442,9 @@ uint64_t spm_vcorefs_v2_args(uint64_t x1, uint64_t x2, uint64_t x3, uint64_t *x4
 
 	switch (cmd) {
 	case VCOREFS_SMC_CMD_INIT:
+		if (spm_load_firmware_status() == SPM_FIRMWARE_STATUS_NOT_LOADED) {
+			return MTK_SIP_E_NOT_SUPPORTED;
+		}
 		spm_vcorefs_vcore_setting(x3 & 0xF);
 		spm_dvfsfw_init(0, 0);
 		spm_flags = SPM_FLAG_RUN_COMMON_SCENARIO;
@@ -424,6 +459,9 @@ uint64_t spm_vcorefs_v2_args(uint64_t x1, uint64_t x2, uint64_t x3, uint64_t *x4
 		*x4 = __spmfw_idx;
 		break;
 	case VCOREFS_SMC_CMD_KICK:
+		if (spm_load_firmware_status() == SPM_FIRMWARE_STATUS_NOT_LOADED) {
+			return MTK_SIP_E_NOT_SUPPORTED;
+		}
 		mmio_write_32(DVFSRC_SW_BW_4, 0x00000000);
 		break;
 	case VCOREFS_SMC_CMD_OPP_TYPE:

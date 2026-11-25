@@ -126,30 +126,21 @@
 #define MP0_CPU1_PWR_CON               (SPM_BASE + 0x20C)
 #define MP0_CPU2_PWR_CON               (SPM_BASE + 0x210)
 #define MP0_CPU3_PWR_CON               (SPM_BASE + 0x214)
-#define MP1_CPUTOP_PWR_CON             (SPM_BASE + 0x218)
-#define MP1_CPU0_PWR_CON               (SPM_BASE + 0x21C)
-#define MP1_CPU1_PWR_CON               (SPM_BASE + 0x220)
-#define MP1_CPU2_PWR_CON               (SPM_BASE + 0x224)
-#define MP1_CPU3_PWR_CON               (SPM_BASE + 0x228)
-#define MP0_CPUTOP_L2_PDN              (SPM_BASE + 0x240)
-#define MP0_CPUTOP_L2_SLEEP_B          (SPM_BASE + 0x244)
-#define MP0_CPU0_L1_PDN                (SPM_BASE + 0x248)
-#define MP0_CPU1_L1_PDN                (SPM_BASE + 0x24C)
-#define MP0_CPU2_L1_PDN                (SPM_BASE + 0x250)
-#define MP0_CPU3_L1_PDN                (SPM_BASE + 0x254)
-#define MP1_CPUTOP_L2_PDN              (SPM_BASE + 0x258)
-#define MP1_CPUTOP_L2_SLEEP_B          (SPM_BASE + 0x25C)
-#define MP1_CPU0_L1_PDN                (SPM_BASE + 0x260)
-#define MP1_CPU1_L1_PDN                (SPM_BASE + 0x264)
-#define MP1_CPU2_L1_PDN                (SPM_BASE + 0x268)
-#define MP1_CPU3_L1_PDN                (SPM_BASE + 0x26C)
-#define CPU_EXT_BUCK_ISO               (SPM_BASE + 0x290)
-#define DUMMY1_PWR_CON                 (SPM_BASE + 0x2B0)
-#define BYPASS_SPMC                    (SPM_BASE + 0x2B4)
-#define SPMC_DORMANT_ENABLE            (SPM_BASE + 0x2B8)
-#define ARMPLL_CLK_CON                 (SPM_BASE + 0x2BC)
-#define SPMC_IN_RET                    (SPM_BASE + 0x2C0)
-#define VDE_PWR_CON                    (SPM_BASE + 0x300)
+#define MP0_CPU4_PWR_CON               (SPM_BASE + 0x218)
+#define MP0_CPU5_PWR_CON               (SPM_BASE + 0x21C)
+#define MP0_CPU6_PWR_CON               (SPM_BASE + 0x220)
+#define MP0_CPU7_PWR_CON               (SPM_BASE + 0x224)
+#define ARMPLL_CLK_CON                 (SPM_BASE + 0x22C)
+#define MCUSYS_IDLE_STA                (SPM_BASE + 0x230)
+#define GIC_WAKEUP_STA                 (SPM_BASE + 0x234)
+#define CPU_SPARE_CON                  (SPM_BASE + 0x238)
+#define CPU_SPARE_CON_SET              (SPM_BASE + 0x23C)
+#define CPU_SPARE_CON_CLR              (SPM_BASE + 0x240)
+#define AMRPLL_CLK_SEL                 (SPM_BASE + 0x244)
+#define EXT_INT_WAKEUP_REQ             (SPM_BASE + 0x248)
+#define EXT_INT_WAKEUP_REQ_SET         (SPM_BASE + 0x24C)
+#define EXT_INT_WAKEUP_REQ_CLR         (SPM_BASE + 0x250)
+#define VCODEC_PWR_CON                 (SPM_BASE + 0x300)
 #define VEN_PWR_CON                    (SPM_BASE + 0x304)
 #define ISP_PWR_CON                    (SPM_BASE + 0x308)
 #define DIS_PWR_CON                    (SPM_BASE + 0x30C)
@@ -158,6 +149,7 @@
 #define IFR_PWR_CON                    (SPM_BASE + 0x318)
 #define DPY_PWR_CON                    (SPM_BASE + 0x31C)
 #define MD1_PWR_CON                    (SPM_BASE + 0x320)
+#define VDE_PWR_CON                    (SPM_BASE + 0x370)
 #define VPU_TOP_PWR_CON                (SPM_BASE + 0x324)
 #define CONN_PWR_CON                   (SPM_BASE + 0x32C)
 #define VPU_CORE2_PWR_CON              (SPM_BASE + 0x330)
@@ -253,18 +245,15 @@
 #define MP0_CPU1_WFI_EN                (SPM_BASE + 0x534)
 #define MP0_CPU2_WFI_EN                (SPM_BASE + 0x538)
 #define MP0_CPU3_WFI_EN                (SPM_BASE + 0x53C)
-#define MP1_CPU0_WFI_EN                (SPM_BASE + 0x540)
-#define MP1_CPU1_WFI_EN                (SPM_BASE + 0x544)
-#define MP1_CPU2_WFI_EN                (SPM_BASE + 0x548)
-#define MP1_CPU3_WFI_EN                (SPM_BASE + 0x54C)
+#define MP0_CPU4_WFI_EN                (SPM_BASE + 0x540)
+#define MP0_CPU5_WFI_EN                (SPM_BASE + 0x544)
+#define MP0_CPU6_WFI_EN                (SPM_BASE + 0x548)
+#define MP0_CPU7_WFI_EN                (SPM_BASE + 0x54C)
 #define MP0_L2CFLUSH                   (SPM_BASE + 0x554)
 #define MP1_L2CFLUSH                   (SPM_BASE + 0x558)
 #define CPU_PTPOD2_CON                 (SPM_BASE + 0x560)
 #define ROOT_CPUTOP_ADDR               (SPM_BASE + 0x570)
 #define ROOT_CORE_ADDR                 (SPM_BASE + 0x574)
-#define CPU_SPARE_CON                  (SPM_BASE + 0x580)
-#define CPU_SPARE_CON_SET              (SPM_BASE + 0x584)
-#define CPU_SPARE_CON_CLR              (SPM_BASE + 0x588)
 #define SPM2SW_MAILBOX_0               (SPM_BASE + 0x5D0)
 #define SPM2SW_MAILBOX_1               (SPM_BASE + 0x5D4)
 #define SPM2SW_MAILBOX_2               (SPM_BASE + 0x5D8)
@@ -319,6 +308,8 @@
 #define SC_MM_CK_SEL_CON               (SPM_BASE + 0x6C8)
 #define SPARE_ACK_STA                  (SPM_BASE + 0x6F0)
 #define SPARE_ACK_MASK                 (SPM_BASE + 0x6F4)
+#define SPM2CONN_ACK_WAIT_CYCLE_2      (SPM_BASE + 0x6F8)
+#define SPM2CONN_ACK_WAIT_CYCLE        (SPM_BASE + 0x6FC)
 #define SPM_DVFS_CON1                  (SPM_BASE + 0x700)
 #define SPM_DVFS_CON1_STA              (SPM_BASE + 0x704)
 #define SPM_DVFS_CMD0                  (SPM_BASE + 0x710)
@@ -441,8 +432,9 @@
 #define SYSCLK_SETTLE_LSB                   (1U << 0)       /* 28b */
 /* SPM_AP_STANDBY_CON (0x10006000+0x014) */
 #define WFI_OP_LSB                          (1U << 0)       /* 1b */
-#define MP0_CPUTOP_IDLE_MASK_LSB            (1U << 1)       /* 1b */
-#define MP1_CPUTOP_IDLE_MASK_LSB            (1U << 2)       /* 1b */
+#define WFI_TYPE_LSB                        (1U << 1)       /* 1b */
+#define MP0_CPUTOP_IDLE_MASK_LSB            (1U << 2)       /* 1b */
+#define MP1_CPUTOP_IDLE_MASK_LSB            (1U << 3)       /* 1b */
 #define MCUSYS_IDLE_MASK_LSB                (1U << 4)       /* 1b */
 #define MM_MASK_B_LSB                       (1U << 16)      /* 2b */
 #define MD_DDR_EN_0_DBC_EN_LSB              (1U << 18)      /* 1b */
@@ -456,6 +448,7 @@
 #define CONN_DDR_EN_DBC_EN_LSB              (1U << 27)      /* 1b */
 #define CONN_MASK_B_LSB                     (1U << 28)      /* 1b */
 #define CONN_APSRC_SEL_LSB                  (1U << 29)      /* 1b */
+#define CONN_SRCCLKENA_SEL_MASK_LSB         (1U << 30)      /* 2b */
 /* PCM_CON0 (0x10006000+0x018) */
 #define PCM_KICK_L_LSB                      (1U << 0)       /* 1b */
 #define IM_KICK_L_LSB                       (1U << 1)       /* 1b */
@@ -1212,10 +1205,10 @@
 #define MFG_CORE0_SRAM_PDN_LSB              (1U << 8)       /* 4b */
 #define MFG_CORE0_SRAM_PDN_ACK_LSB          (1U << 12)      /* 4b */
 /* SYSRAM_CON (0x10006000+0x350) */
-#define IFR_SRAMROM_SRAM_CKISO_LSB          (1U << 0)       /* 1b */
-#define IFR_SRAMROM_SRAM_ISOINT_B_LSB       (1U << 1)       /* 1b */
-#define IFR_SRAMROM_SRAM_SLEEP_B_LSB        (1U << 4)       /* 8b */
-#define IFR_SRAMROM_SRAM_PDN_LSB            (1U << 16)      /* 8b */
+#define IFR_SRAMROM_SRAM_PDN_LSB            (1U << 0)       /* 8b */
+#define IFR_SRAMROM_SRAM_CKISO_LSB          (1U << 8)       /* 1b */
+#define IFR_SRAMROM_SRAM_SLEEP_B_LSB        (1U << 16)      /* 8b */
+#define IFR_SRAMROM_SRAM_ISOINT_B_LSB       (1U << 24)      /* 1b */
 /* SYSROM_CON (0x10006000+0x354) */
 #define IFR_SRAMROM_ROM_PDN_LSB             (1U << 0)       /* 6b */
 /* SSPM_SRAM_CON (0x10006000+0x358) */
@@ -1315,10 +1308,14 @@
 /* AP2MD_PEER_WAKEUP (0x10006000+0x454) */
 #define AP2MD_PEER_WAKEUP_LSB               (1U << 0)       /* 1b */
 /* ULPOSC_CON (0x10006000+0x458) */
+#define ULPOSC_CLK_SEL_LSB                  (1U << 0)       /* 1b */
 #define ULPOSC_EN_LSB                       (1U << 0)       /* 1b */
 #define ULPOSC_RST_LSB                      (1U << 1)       /* 1b */
 #define ULPOSC_CG_EN_LSB                    (1U << 2)       /* 1b */
-#define ULPOSC_CLK_SEL_LSB                  (1U << 3)       /* 1b */
+/* AMRPLL_CLK_SEL (0x10006000+0x244) */
+#define ARMPLL_CLK_SEL_LSB                  (1U << 0)       /* 1b */
+#define ARMBPLL_CLK_SEL_LSB                 (1U << 1)       /* 1b */
+#define ARMBBPLL_CLK_SEL_LSB                (1U << 3)       /* 1b */
 /* SPM2MM_CON (0x10006000+0x45C) */
 #define SPM2MM_FORCE_ULTRA_LSB              (1U << 0)       /* 1b */
 #define SPM2MM_DBL_OSTD_ACT_LSB             (1U << 1)       /* 1b */
@@ -1932,7 +1929,7 @@
 #define SPM_FLAG_DIS_DDRPHY_PDN               (1U << 2)
 #define SPM_FLAG_DIS_VCORE_DVS                (1U << 3)
 #define SPM_FLAG_DIS_VCORE_DFS                (1U << 4)
-#define SPM_FLAG_DIS_COMMON_SCENARIO          (1U << 5)
+#define SPM_FLAG_DIS_DPD                      (1U << 5)
 #define SPM_FLAG_DIS_BUS_CLOCK_OFF            (1U << 6)
 #define SPM_FLAG_DIS_ATF_ABORT                (1U << 7)
 #define SPM_FLAG_KEEP_CSYSPWRUPACK_HIGH       (1U << 8)
@@ -1942,7 +1939,7 @@
 #define SPM_FLAG_SODI_CG_MODE                 (1U << 12)
 #define SPM_FLAG_SODI_NO_EVENT                (1U << 13)
 #define SPM_FLAG_ENABLE_SODI3                 (1U << 14)
-#define SPM_FLAG_DISABLE_MMSYS_DVFS           (1U << 15)
+#define SPM_FLAG_ENABLE_SODI2P5               (1U << 15)
 #define SPM_FLAG_DIS_SYSRAM_SLEEP             (1U << 16)
 #define SPM_FLAG_DIS_SSPM_SRAM_SLEEP          (1U << 17)
 #define SPM_FLAG_DIS_VMODEM_DVS               (1U << 18)
@@ -1961,38 +1958,38 @@
 #define SPM_FLAG_SPM_FLAG_DONT_TOUCH_BIT31    (1U << 31)
 
 /* --- SPM Flag1 Define --- */
-#define SPM_FLAG1_RESERVED_BIT0               (1U << 0)
+#define SPM_FLAG1_ENABLE_VPROC_BY_MT6311      (1U << 0)
 #define SPM_FLAG1_ENABLE_CPU_DORMANT          (1U << 1)
 #define SPM_FLAG1_ENABLE_CPU_SLEEP_VOLT       (1U << 2)
-#define SPM_FLAG1_DISABLE_PWRAP_CLK_SWITCH    (1U << 3)
-#define SPM_FLAG1_DISABLE_ULPOSC_OFF          (1U << 4)
-#define SPM_FLAG1_VCORE_LP_0P7V               (1U << 5)
+#define SPM_FLAG1_DIS_PWRAP_CLK_SWITCH        (1U << 3)
+#define SPM_FLAG1_DIS_ULPOSC_OFF              (1U << 4)
+#define SPM_FLAG1_EFUSE_ON_0P7V_3200          (1U << 5)
 #define SPM_FLAG1_DISABLE_MCDSR               (1U << 6)
 #define SPM_FLAG1_DISABLE_NO_RESUME           (1U << 7)
-#define SPM_FLAG1_BIG_BUCK_OFF_ENABLE         (1U << 8)
-#define SPM_FLAG1_BIG_BUCK_ON_ENABLE          (1U << 9)
-#define SPM_FLAG1_RESERVED_BIT10              (1U << 10)
-#define SPM_FLAG1_RESERVED_BIT11              (1U << 11)
-#define SPM_FLAG1_RESERVED_BIT12              (1U << 12)
-#define SPM_FLAG1_RESERVED_BIT13              (1U << 13)
-#define SPM_FLAG1_RESERVED_BIT14              (1U << 14)
-#define SPM_FLAG1_DIS_ARMPLL_OFF              (1U << 15)
-#define SPM_FLAG1_DIS_AXI_BUS_TO_26M          (1U << 16)
-#define SPM_FLAG1_DIS_IMP_DIS                 (1U << 17)
-#define SPM_FLAG1_DIS_IMP_COPY                (1U << 18)
-#define SPM_FLAG1_DIS_EMI_TOGGLE_WORKAROUND   (1U << 19)
-#define SPM_FLAG1_DIS_DRAM_ENTER_SREF         (1U << 20)
-#define SPM_FLAG1_DIS_DRAM_DLL_OFF            (1U << 21)
-#define SPM_FLAG1_DIS_PHYPLL_OFF              (1U << 22)
-#define SPM_FLAG1_DIS_MPLL_OFF                (1U << 23)
-#define SPM_FLAG1_DIS_SYSPLL_OFF              (1U << 24)
-#define SPM_FLAG1_DIS_TOP_AXI_CLK_OFF         (1U << 25)
-#define SPM_FLAG1_DIS_PCM_26M_SWITCH          (1U << 26)
-#define SPM_FLAG1_DIS_CKSQ_OFF                (1U << 27)
-#define SPM_FLAG1_DIS_SRCVOLTEN_OFF           (1U << 28)
-#define SPM_FLAG1_DIS_CHB_CG_FREE_EN          (1U << 29)
-#define SPM_FLAG1_DIS_CHA_DCM_RES             (1U << 30)
-#define SPM_FLAG1_DIS_SW_MR4                  (1U << 31)
+#define SPM_FLAG1_DIS_ARMPLL_OFF              (1U << 8)
+#define SPM_FLAG1_DIS_AXI_BUS_TO_26M          (1U << 9)
+#define SPM_FLAG1_DIS_IMP_DIS                 (1U << 10)
+#define SPM_FLAG1_DIS_IMP_COPY                (1U << 11)
+#define SPM_FLAG1_DIS_EMI_TOGGLE_WORKAROUND   (1U << 12)
+#define SPM_FLAG1_DIS_DRAM_ENTER_SREF         (1U << 13)
+#define SPM_FLAG1_DIS_DRAM_DLL_OFF            (1U << 14)
+#define SPM_FLAG1_DIS_PHYPLL_OFF              (1U << 15)
+#define SPM_FLAG1_DIS_MPLL_OFF                (1U << 16)
+#define SPM_FLAG1_DIS_SYSPLL_OFF              (1U << 17)
+#define SPM_FLAG1_DIS_TOP_AXI_CLK_OFF         (1U << 18)
+#define SPM_FLAG1_DIS_PCM_26M_SWITCH          (1U << 19)
+#define SPM_FLAG1_DIS_CKSQ_OFF                (1U << 20)
+#define SPM_FLAG1_DIS_SRCVOLTEN_OFF           (1U << 21)
+#define SPM_FLAG1_DIS_CHB_CG_FREE_EN          (1U << 22)
+#define SPM_FLAG1_DIS_CHA_DCM_RES             (1U << 23)
+#define SPM_FLAG1_DIS_SW_MR4                  (1U << 24)
+#define SPM_FLAG1_RESERVED_BIT25              (1U << 25)
+#define SPM_FLAG1_RESERVED_BIT26              (1U << 26)
+#define SPM_FLAG1_RESERVED_BIT27              (1U << 27)
+#define SPM_FLAG1_RESERVED_BIT28              (1U << 28)
+#define SPM_FLAG1_RESERVED_BIT29              (1U << 29)
+#define SPM_FLAG1_RESERVED_BIT30              (1U << 30)
+#define SPM_FLAG1_RESERVED_BIT31              (1U << 31)
 
 /* --- SPM DEBUG Define --- */
 #define SPM_DBG_DEBUG_IDX_26M_WAKE            (1U << 0)
@@ -2252,11 +2249,46 @@
 /**************************************
  * Config and Parameter
  **************************************/
-#define POWER_ON_VAL1_DEF		0x00015800
-#define PCM_FSM_STA_DEF			0x00108490
+#define SPM_FW_NO_RESUME		1
+#define POWER_ON_VAL1_DEF		0x00815838
+#define PCM_FSM_STA_DEF			0x00048490
 #define SPM_WAKEUP_EVENT_MASK_DEF	0xF0F92218
 #define PCM_WDT_TIMEOUT			(30 * 32768)	/* 30s */
 #define PCM_TIMER_MAX			(0xffffffff - PCM_WDT_TIMEOUT)
+
+/* SPM_ACK_WAIT_CYCLE setting */
+#define SPM2CONN_ACK_WAIT_CYCLE_TIME_COUNT	30U /* 30T */
+#define SPM2CONN_ACK_CYCLE_WAIT			(SPM2CONN_ACK_WAIT_CYCLE_TIME_COUNT & 0xffU)
+#define SPM2CONN_ACK_WAIT_SHIFT_APSRC		0U
+#define SPM2CONN_ACK_WAIT_SHIFT_DDREN		8U
+#define SPM2CONN_ACK_WAIT_SHIFT_DDREN2		16U
+
+#define SPM2CONN_ACK_WAIT_MASKBIT_APSRC		24U
+#define SPM2CONN_ACK_WAIT_MASKBIT_DDREN		25U
+#define SPM2CONN_ACK_WAIT_MASKBIT_DDREN2	26U
+
+#define SPM2CONN_ACK_WAIT_MASK_VALUE ( \
+	(1U << SPM2CONN_ACK_WAIT_MASKBIT_APSRC) | \
+	(1U << SPM2CONN_ACK_WAIT_MASKBIT_DDREN) | \
+	(1U << SPM2CONN_ACK_WAIT_MASKBIT_DDREN2))
+
+#define SPM2CONN_ACK_WAIT_CYCLE_VALUE ( \
+	(SPM2CONN_ACK_CYCLE_WAIT << SPM2CONN_ACK_WAIT_SHIFT_APSRC) | \
+	(SPM2CONN_ACK_CYCLE_WAIT << SPM2CONN_ACK_WAIT_SHIFT_DDREN) | \
+	(SPM2CONN_ACK_CYCLE_WAIT << SPM2CONN_ACK_WAIT_SHIFT_DDREN2))
+
+enum {
+	SPMFW_LP4_2CH_3200 = 0,
+	SPMFW_LP4X_2CH_3600,
+	SPMFW_LP4X_2CH_3200,
+	SPMFW_LP3_1CH_1866,
+};
+
+enum spm_firmware_status {
+	SPM_FIRMWARE_STATUS_NOT_LOADED = 0,
+	SPM_FIRMWARE_STATUS_LOADED,
+	SPM_FIRMWARE_STATUS_LOADED_KICKED,
+};
 
 /**************************************
  * Define and Declare
@@ -2354,12 +2386,11 @@ enum SPM_WAKE_SRC_LIST {
 struct pcm_desc {
 	const char *version;
 	const uint32_t *base;
-	const uint32_t base_dma;
-	const uint32_t size;
-	const uint32_t sess;
-	const uint32_t replace;
-	const uint32_t addr_2nd;
-	const uint32_t reserved;
+	const uint16_t size;
+	const uint8_t sess;
+	const uint8_t replace;
+	const uint16_t addr_2nd;
+	const uint16_t reserved;
 
 	uint32_t vec0;
 	uint32_t vec1;
@@ -2387,6 +2418,7 @@ struct pwr_ctrl {
 
 	/* SPM_AP_STANDBY_CON */
 	uint8_t wfi_op;
+	uint8_t wfi_type;
 	uint8_t mp0_cputop_idle_mask;
 	uint8_t mp1_cputop_idle_mask;
 	uint8_t mcusys_idle_mask;
@@ -2402,6 +2434,7 @@ struct pwr_ctrl {
 	uint8_t conn_ddr_en_dbc_en;
 	uint8_t conn_mask_b;
 	uint8_t conn_apsrc_sel;
+	uint8_t conn_srcclkena_sel_mask;
 
 	/* SPM_SRC_REQ */
 	uint8_t spm_apsrc_req;
@@ -2442,6 +2475,7 @@ struct pwr_ctrl {
 	uint8_t disp1_apsrc_req_mask_b;
 	uint8_t mfg_req_mask_b;
 	uint8_t vdec_req_mask_b;
+	uint8_t mcu_apsrcreq_infra_mask_b;
 
 	/* SPM_SRC2_MASK */
 	uint8_t md_ddr_en_0_mask_b;
@@ -2454,6 +2488,8 @@ struct pwr_ctrl {
 	uint8_t gce_ddren_mask_b;
 	uint8_t ddren_emi_self_refresh_ch0_mask_b;
 	uint8_t ddren_emi_self_refresh_ch1_mask_b;
+	uint8_t mcu_apsrc_req_mask_b;
+	uint8_t mcu_ddren_mask_b;
 
 	/* SPM_WAKEUP_EVENT_MASK */
 	uint32_t spm_wakeup_event_mask;
@@ -2472,16 +2508,16 @@ struct pwr_ctrl {
 	uint8_t gce_ddren2_mask_b;
 	uint8_t ddren2_emi_self_refresh_ch0_mask_b;
 	uint8_t ddren2_emi_self_refresh_ch1_mask_b;
+	uint8_t mcu_ddren_2_mask_b;
 
 	uint8_t mp0_cpu0_wfi_en;
 	uint8_t mp0_cpu1_wfi_en;
 	uint8_t mp0_cpu2_wfi_en;
 	uint8_t mp0_cpu3_wfi_en;
-
-	uint8_t mp1_cpu0_wfi_en;
-	uint8_t mp1_cpu1_wfi_en;
-	uint8_t mp1_cpu2_wfi_en;
-	uint8_t mp1_cpu3_wfi_en;
+	uint8_t mp0_cpu4_wfi_en;
+	uint8_t mp0_cpu5_wfi_en;
+	uint8_t mp0_cpu6_wfi_en;
+	uint8_t mp0_cpu7_wfi_en;
 };
 
 struct wake_status {
@@ -2532,15 +2568,24 @@ enum {
 	SPM_RESUME
 };
 
+extern int spm_load_pcm_firmware(void);
+extern const struct pcm_desc *spm_get_pcm_desc(uint32_t spmfw_idx);
+extern uint64_t spm_load_firmware_status(void);
+extern void spm_reset_and_init_pcm(const struct pcm_desc *pcmdesc);
+extern void spm_kick_im_to_fetch(const struct pcm_desc *pcmdesc);
+extern void spm_init_pcm_register(void);
+extern void spm_init_event_vector(const struct pcm_desc *pcmdesc);
+extern void spm_kick_pcm_to_run(struct pwr_ctrl *pwrctrl);
 extern void spm_disable_pcm_timer(void);
 extern void spm_set_bootaddr(unsigned long bootaddr);
 extern void spm_set_cpu_status(int cpu);
 extern void spm_set_power_control(const struct pwr_ctrl *pwrctrl);
 extern void spm_set_wakeup_event(const struct pwr_ctrl *pwrctrl);
-extern void spm_set_pcm_flags(const struct pwr_ctrl *pwrctrl);
+extern void spm_set_pcm_flags(struct pwr_ctrl *pwrctrl);
 extern void spm_send_cpu_wakeup_event(void);
 extern void spm_get_wakeup_status(struct wake_status *wakesta);
 extern void spm_clean_after_wakeup(void);
+extern void spm_ext_int_wakeup_req_clr(void);
 extern void spm_output_wake_reason(struct wake_status *wakesta,
 				   const char *scenario);
 extern void spm_set_pcm_wdt(int en);

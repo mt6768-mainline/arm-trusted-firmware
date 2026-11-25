@@ -71,6 +71,7 @@ BL31_SOURCES += common/desc_image_load.c                              \
                 ${MTK_PLAT_SOC}/drivers/rtc/rtc.c                     \
                 ${MTK_PLAT_SOC}/drivers/spm/mt_spm_vcorefs.c          \
                 ${MTK_PLAT_SOC}/drivers/spm/spm.c                     \
+                ${MTK_PLAT_SOC}/drivers/spm/spm_fw.c                  \
                 ${MTK_PLAT_SOC}/drivers/spm/spm_pmic_wrap.c           \
                 ${MTK_PLAT_SOC}/drivers/spmc/mtspmc.c                 \
                 ${MTK_PLAT_SOC}/plat_pm.c                             \

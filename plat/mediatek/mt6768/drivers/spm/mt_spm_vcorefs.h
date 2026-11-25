@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include <platform_def.h>
 
+void spm_vcorefs_init(void);
 void spm_vcorefs_args(uint64_t x1, uint64_t x2, uint64_t x3);
 uint64_t spm_vcorefs_v2_args(uint64_t x1, uint64_t x2, uint64_t x3, uint64_t *x4);
 void spm_args(uint64_t x1, uint64_t x2, uint64_t x3);
@@ -40,13 +41,6 @@ enum vcorefs_smc_cmd_new {
 	VCOREFS_SMC_CMD_GET_EFUSE = 18,
 	VCOREFS_SMC_CMD_DVFS_HOPPING = 19,
 	VCOREFS_SMC_CMD_DVFS_HOPPING_STATE = 20,
-};
-
-enum {
-	SPMFW_LP4_2CH_3200 = 0,
-	SPMFW_LP4X_2CH_3600,
-	SPMFW_LP4X_2CH_3200,
-	SPMFW_LP3_1CH_1866,
 };
 
 enum {
