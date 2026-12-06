@@ -12,9 +12,11 @@
 #include <common/desc_image_load.h>
 #include <devapc.h>
 #include <drivers/console.h>
+#include <drivers/delay_timer.h>
 #include <drivers/generic_delay_timer.h>
 #include <drivers/ti/uart/uart_16550.h>
 #include <lib/mmio.h>
+#include <lib/utils_def.h>
 #include <mcucfg.h>
 #include <mt_gic_v3.h>
 #include <mt_timer.h>
@@ -97,6 +99,32 @@ void bl31_early_platform_setup2(u_register_t arg0, u_register_t arg1,
 	}
 }
 
+static void sspm_disable(void)
+{
+	/* Disable SSPM watchdog reset/IRQ propagation in TOPRGU */
+	mmio_write_32(MTK_WDT_REQ_MODE,
+		      (mmio_read_32(MTK_WDT_REQ_MODE) & ~MTK_WDT_REQ_MODE_SSPM) |
+		      MTK_WDT_REQ_MODE_KEY);
+	mmio_write_32(MTK_WDT_REQ_IRQ_EN,
+		      (mmio_read_32(MTK_WDT_REQ_IRQ_EN) & ~MTK_WDT_REQ_IRQ_SSPM) |
+		      MTK_WDT_REQ_IRQ_KEY);
+
+	/* Stop SSPM local watchdog and assert MD32 reset */
+	mmio_clrbits_32(SSPM_WDT_CFG, SSPM_WDT_EN);
+	mmio_clrbits_32(SSPM_SW_RSTN, SSPM_SW_RSTN_EN);
+	dsb();
+
+	/* Stop CEN_EMI bandwidth monitor counters started by SSPM at boot */
+	mmio_clrbits_32(EMI_BMEN, EMI_BMEN_EN);
+
+	/* Power down SSPM 96 KiB SRAM (POWERON_CONFIG_EN unlocked by spm_boot_init) */
+	mmio_setbits_32(SSPM_SRAM_CON, SSPM_SRAM_CKISO_LSB);
+	mmio_clrbits_32(SSPM_SRAM_CON, SSPM_SRAM_ISOINT_B_LSB);
+	udelay(1);
+	mmio_clrbits_32(SSPM_SRAM_CON, SSPM_SRAM_SLEEP_B_LSB);
+	mmio_setbits_32(SSPM_SRAM_CON, SSPM_SRAM_PDN_LSB);
+}
+
 /*******************************************************************************
  * Perform any BL31 platform setup code
  ******************************************************************************/
@@ -118,6 +146,7 @@ void bl31_platform_setup(void)
 
 	mt_systimer_init();
 	spm_boot_init();
+	sspm_disable();
 	devapc_init();
 }
 
